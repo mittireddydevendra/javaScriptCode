@@ -69,3 +69,33 @@ console.log(as)
 const cc = ['s','d','e']
 const cd=cc.concat("df")
 console.log(cd)
+
+// Array  Constructor: creates  new Array objects   
+
+const ar1 = new Array(2);
+console.log(ar1.length)
+
+// Shallow copied: Array.from static method create new shallow copied in Array instance from an iterable or array like object.
+
+console.log(Array.from("FOO"))
+console.log(Array.from([1,2,3],(x)=> x + x))
+
+/* 
+Array.asyncfrom: static method create new shallow copied 
+ array instance from an asynciterable, iterable, array like object.  
+*/
+
+const asynciterable =(async function*(){
+  for(let i =0;i<5; i++){
+    await new Promise((resolve)=>setTimeout(resolve, 10 * i));
+    yield i 
+  }
+})();
+Array.fromAsync(asynciterable).then((array)=>console.log(array));
+
+Array.fromAsync({
+  length: 3,
+  0: Promise.resolve(1),
+  1: Promise.resolve(2),
+  2: Promise.resolve(3),
+}).then((array)=>console.log(array));

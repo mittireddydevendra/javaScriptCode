@@ -5,8 +5,11 @@ console.log("Convert string in JSON format using parse() method");
 console.log(data);   
     
 //JavaScript to illustrate JSON.stringify() method.    
-var j = {Name:"Krishna",    
-Email: "XYZ", CN : 12345};    
+var j = {
+    Name:"Krishna",    
+    Email: "XYZ", 
+    CN : 12345
+    };    
 var data = JSON.stringify(j);    
 console.log("Convert string in JSON format using stringify()  method");    
 console.log(data);   
@@ -29,3 +32,4 @@ a = setInterval(fun, 3000);
 function fun() {  
 alert(" Welcome to the TpointTech.com ");  
 }
+
